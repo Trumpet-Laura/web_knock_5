@@ -4,10 +4,6 @@
 
 ## 実行したSQL文
 #### テーブル作成
-- id：`PRIMARY KEY`（主キー）であり、その行を一意に識別する。ほかの行と重複できない。
-- username, email：必須で、他のユーザと重複してはいけないため、`NOT NULL` と `UNIQUE`
-- name：`NOT NULL`
-- age：不正な値を許さない`CHECK`
 ```
 $ sqlite3 sample.db
 sqlite> CREATE TABLE users (
@@ -18,6 +14,10 @@ sqlite> CREATE TABLE users (
    ...>     age         INTEGER CHECK (age >= 0),
    ...> );
 ```
+- id：`PRIMARY KEY`（主キー）であり、その行を一意に識別する。ほかの行と重複できない。
+- username, email：必須で、他のユーザと重複してはいけないため、`NOT NULL` と `UNIQUE`
+- name：`NOT NULL`
+- age：不正な値を許さない`CHECK`
 #### データを入れる
 ```
 sqlite> INSERT INTO users (username, email, name, age) VALUES
